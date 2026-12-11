@@ -288,17 +288,20 @@ function card(b, depth = 0) {
 }
 const grid = (books, depth = 0) => `<div class="grid">\n${books.map((b) => card(b, depth)).join("\n")}\n</div>`;
 
-const newsletterBand = (depth = 0) => `<div class="newsl" id="newsletter">
-    <div class="wrap">
-      <h2>Hear About the Next Book First</h2>
-      <p>One short email when a new title is out: fantasy, a children's story, or a new look at the politics of the day. No noise in between.</p>
-      <form class="nlform" action="https://app.kit.com/forms/10080580/subscriptions" method="post" data-sv-form="10080580" data-uid="09d504e103" data-format="inline" data-version="5" data-options='{"settings":{"after":{"action":"message","success_message":"Thank you. Please check your inbox for a confirmation email."},"analytics":{"google":null,"fathom":null,"facebook":null,"segment":null,"pinterest":null,"sparkloop":null,"googletagmanager":null},"modal":{"trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"powered_by":{"show":false},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""},"slide_in":{"display_in":"bottom_right","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"sticky_bar":{"display_in":"top","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15}},"version":"5"}'>
+// The Kit signup form (form "Dr Zahir Hasan author site"). One copy, used by every signup on the site.
+const kitForm = (cls = "nlform") => `<form class="${cls}" action="https://app.kit.com/forms/10080580/subscriptions" method="post" data-sv-form="10080580" data-uid="09d504e103" data-format="inline" data-version="5" data-options='{"settings":{"after":{"action":"message","success_message":"Thank you. Please check your inbox for a confirmation email."},"analytics":{"google":null,"fathom":null,"facebook":null,"segment":null,"pinterest":null,"sparkloop":null,"googletagmanager":null},"modal":{"trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"powered_by":{"show":false},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""},"slide_in":{"display_in":"bottom_right","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15},"sticky_bar":{"display_in":"top","trigger":"timer","scroll_percentage":null,"timer":5,"devices":"all","show_once_every":15}},"version":"5"}'>
         <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert" style="display:none;"></ul>
         <div data-element="fields" data-stacked="false" style="display:contents">
           <input class="formkit-input" name="email_address" type="email" placeholder="Your email address" aria-label="Email address" required>
           <button class="nlbtn formkit-submit" data-element="submit" type="submit"><span>Subscribe</span></button>
         </div>
-      </form>
+      </form>`;
+
+const newsletterBand = (depth = 0) => `<div class="newsl" id="newsletter">
+    <div class="wrap">
+      <h2>Hear About the Next Book First</h2>
+      <p>One short email when a new title is out: fantasy, a children's story, or a new look at the politics of the day. No noise in between.</p>
+      ${kitForm()}
       <div class="nlnote">We never share your address. Unsubscribe anytime.</div>
     </div>
   </div>`;
@@ -540,6 +543,12 @@ function bookPage(b) {
             ${b.series ? `<dt>Series</dt><dd>${esc(seriesLabel(b))}${seriesPage ? ` &middot; <a href="../${seriesPage}" style="color:var(--accent)">About the series</a>` : ""}</dd>` : ""}
             <dt>List</dt><dd><a href="../${s.page}" style="color:var(--accent)">${esc(s.title)}</a></dd>
           </dl>
+          <p class="sharerow"><button type="button" class="sharebtn" data-share-title="${attr(titleWithSubtitle(b))}">Share this book</button><span class="sharenote" aria-live="polite"></span></p>
+          <div class="booksignup">
+            <h2>${b.series ? `Hear when the next book in <i>${esc(b.series.name)}</i> is out` : "Hear about the next book first"}</h2>
+            <p>One short email when a new title is published. Nothing in between, and you can unsubscribe anytime.</p>
+            ${kitForm("nlform left")}
+          </div>
           ${
             inSeries.length
               ? `<section class="alsoin"><h2>Also in ${esc(b.series.name)}</h2>${grid(inSeries, 1)}</section>`
@@ -549,7 +558,7 @@ function bookPage(b) {
         </div>
       </div>
     </div>
-${shellBottom(1)}`;
+${shellBottom(1, true).replace("</body>", '<script src="../js/share.js" defer></script>\n</body>')}`;
 }
 
 // ─── Series pages: the books of a series in reading order ─────────────────

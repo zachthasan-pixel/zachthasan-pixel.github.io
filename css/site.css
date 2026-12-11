@@ -553,3 +553,12 @@
   .site .readorder .ro-cover{max-width:170px;}
   .site .readorder h3{font-size:22px;}
 }
+
+/* Book pages: share and signup (Dec 2026) */
+.site .sharerow{display:flex;align-items:center;gap:12px;margin:18px 0 4px;font-family:var(--sans);}
+.site .sharebtn{font:inherit;font-size:13.5px;padding:8px 18px;border-radius:22px;border:1px solid #cfc6ae;background:#fff;color:var(--ink);cursor:pointer;}
+.site .sharebtn:hover{border-color:var(--accent);color:var(--accent);}
+.site .sharenote{font-size:13px;color:var(--ink-soft);word-break:break-all;}
+.site .booksignup{margin:34px 0 8px;padding:24px 26px;border:1px solid var(--line);border-radius:4px;background:#fbf8f0;}
+.site .booksignup h2{font-size:20px;font-weight:600;margin:0 0 6px;}
+.site .booksignup p{font-family:var(--sans);font-size:14px;color:var(--ink-soft);margin:0 0 14px;}
