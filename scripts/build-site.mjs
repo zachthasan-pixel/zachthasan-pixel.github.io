@@ -478,6 +478,8 @@ function bookPage(b) {
           `<a class="buylink" href="${amazon(b.asins[0])}" rel="noopener">Buy on Amazon</a>`,
           `<a class="buylink alt" href="${amazonJp(b.asins[0])}" rel="noopener">Amazon Japan</a>`,
           ...(b.asins[1] ? [`<a class="buylink alt" href="${amazon(b.asins[1])}" rel="noopener">Paperback</a>`] : []),
+          // Amazon's own Kindle preview of the ebook: the opening pages, free, no sign-in.
+          `<a class="buylink alt sample" href="https://read.amazon.com/kp/embed?asin=${encodeURIComponent(b.asins[0])}&amp;preview=newtab" target="_blank" rel="noopener">Read a sample</a>`,
         ]
       : []),
     ...stores.map(([name, url], i) => `<a class="buylink${b.asins.length || i ? " alt" : ""}" href="${url}" rel="noopener">${b.asins.length ? name : `Buy on ${name}`}</a>`),
